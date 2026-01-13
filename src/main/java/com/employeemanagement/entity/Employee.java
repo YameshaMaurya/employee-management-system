@@ -6,6 +6,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
 
 @Entity
 @Table(name = "employees")
@@ -28,18 +30,19 @@ public class Employee {
     @Column(name = "salary")
     private Double salary;
 
-    @Column(name = "dept_id")
-    private Long deptId;
+    @ManyToOne
+    @JoinColumn(name = "dept_id")
+    private Department department;
 
     // Constructors
     public Employee() {}
 
-    public Employee(String empName, String email, String city, Double salary, Long deptId) {
+    public Employee(String empName, String email, String city, Double salary, Department department) {
         this.empName = empName;
         this.email = email;
         this.city = city;
         this.salary = salary;
-        this.deptId = deptId;
+        this.department = department;
     }
 
     // Getters and Setters
@@ -83,11 +86,11 @@ public class Employee {
         this.salary = salary;
     }
 
-    public Long getDeptId() {
-        return deptId;
+    public Department getDepartment() {
+        return department;
     }
 
-    public void setDeptId(Long deptId) {
-        this.deptId = deptId;
+    public void setDepartment(Department department) {
+        this.department = department;
     }
 }

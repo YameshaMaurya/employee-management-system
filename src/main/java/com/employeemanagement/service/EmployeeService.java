@@ -1,12 +1,13 @@
 package com.employeemanagement.service;
 
-import com.employeemanagement.entity.Employee;
-import com.employeemanagement.repository.EmployeeRepository;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
+import com.employeemanagement.entity.Employee;
+import com.employeemanagement.repository.EmployeeRepository;
 
 @Service
 public class EmployeeService {
@@ -30,7 +31,8 @@ public class EmployeeService {
             emp.setEmail(employeeDetails.getEmail());
             emp.setCity(employeeDetails.getCity());
             emp.setSalary(employeeDetails.getSalary());
-            emp.setDeptId(employeeDetails.getDeptId());
+            // Employee entity references a Department object; use the department getter/setter
+            emp.setDepartment(employeeDetails.getDepartment());
             return Optional.of(employeeRepository.save(emp));
         }
         return Optional.empty();

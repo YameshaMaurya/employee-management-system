@@ -1,10 +1,11 @@
-# TODO List for Employee Management System Spring Boot Project
-
-- [x] Create pom.xml with necessary dependencies
-- [x] Create src/main/resources/application.properties for database configuration
-- [x] Create src/main/java/com/employeemanagement/entity/Employee.java
-- [x] Create src/main/java/com/employeemanagement/entity/Department.java
-- [x] Create src/main/java/com/employeemanagement/repository/EmployeeRepository.java
-- [x] Create src/main/java/com/employeemanagement/service/EmployeeService.java
-- [x] Create src/main/java/com/employeemanagement/controller/EmployeeController.java
-- [x] Create create_db.sql with database schema and stored procedure
+- [ ] Update Employee entity: replace deptId with @ManyToOne Department department
+- [ ] Update Department entity: add @OneToMany List<Employee> employees
+- [ ] Create DepartmentRepository
+- [ ] Create DepartmentService
+- [ ] Create DepartmentController
+- [ ] Update EmployeeService: modify methods to handle Department object
+- [ ] Update EmployeeController: adjust request/response to include department details
+- [ ] Update EmployeeRepository: add custom query for getting employees with department info
+- [ ] Update application.properties: configure MySQL datasource
+- [ ] Build and test the application
+- [ ] Verify database connection and CRUD operations
